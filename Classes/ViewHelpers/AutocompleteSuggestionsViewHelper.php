@@ -85,6 +85,13 @@ final class AutocompleteSuggestionsViewHelper extends AbstractTagBasedViewHelper
 	 */
 	private function getRequest(): RequestInterface
 	{
+		if ($this->renderingContext === null) {
+			throw new \RuntimeException(
+				'The rendering context of this ViewHelper is missing.',
+				1797686168,
+			);
+		}
+
 		if ($this->renderingContext->hasAttribute(ServerRequestInterface::class)) {
 			$request = $this->renderingContext->getAttribute(ServerRequestInterface::class);
 		} elseif (method_exists($this->renderingContext, 'getRequest')) {
