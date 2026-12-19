@@ -7,9 +7,10 @@ LICENSE file that was distributed with this source code.';
 
 $config = new PhpCsFixer\Config();
 
-$finder = (new PhpCsFixer\Finder())->in([
-	__DIR__
-]);
+$finder = (new PhpCsFixer\Finder())
+	->in([__DIR__])
+	->exclude('var')
+;
 
 return $config
 	->setFinder($finder)
