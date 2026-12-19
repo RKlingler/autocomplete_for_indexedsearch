@@ -10,6 +10,7 @@ parameters:
 		- ./
 	excludePaths:
 		- ./.Build/
+		- ./var/ (?)
 
 	# Stricter Analysis
 	polluteScopeWithLoopInitialAssignments: false

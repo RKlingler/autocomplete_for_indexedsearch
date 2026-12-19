@@ -1,0 +1,132 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php-cs-fixer:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { typo3: '13.4', php: '8.3' }
+
+    name: Coding Style Check
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Pin TYPO3 version
+        run: composer require --no-update --no-interaction --no-progress "typo3/cms-core:^${{ matrix.typo3 }}"
+
+      - name: Install Composer dependencies
+        run: composer update --no-interaction --prefer-dist
+
+      - name: Run coding style check
+        run: composer php-cs-fixer:check
+
+  typoscript-lint:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { typo3: '13.4', php: '8.3' }
+
+    name: TypoScript Linting
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Pin TYPO3 version
+        run: composer require --no-update --no-interaction --no-progress "typo3/cms-core:^${{ matrix.typo3 }}"
+
+      - name: Install Composer dependencies
+        run: composer update --no-interaction --prefer-dist
+
+      - name: Run TypoScript linting
+        run: composer typoscript-lint
+
+  phpstan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { typo3: '13.4', php: '8.3' }
+          - { typo3: '13.4', php: '8.5' }
+          - { typo3: '14.3', php: '8.3' }
+          - { typo3: '14.3', php: '8.5' }
+
+    name: PHPStan (TYPO3 ${{ matrix.typo3 }} / PHP ${{ matrix.php }})
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Pin TYPO3 version
+        run: composer require --no-update --no-interaction --no-progress "typo3/cms-core:^${{ matrix.typo3 }}"
+
+      - name: Install Composer dependencies
+        run: composer update --no-interaction --prefer-dist
+
+      - name: Run PHPStan
+        run: composer phpstan
+
+  phpunit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { typo3: '13.4', php: '8.3' }
+          - { typo3: '13.4', php: '8.5' }
+          - { typo3: '14.3', php: '8.3' }
+          - { typo3: '14.3', php: '8.5' }
+
+    name: Unit Tests (TYPO3 ${{ matrix.typo3 }} / PHP ${{ matrix.php }})
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+
+      - name: Pin TYPO3 version
+        run: composer require --no-update --no-interaction --no-progress "typo3/cms-core:^${{ matrix.typo3 }}"
+
+      - name: Install Composer dependencies
+        run: composer update --no-interaction --prefer-dist
+
+      - name: Run unit tests
+        run: composer phpunit
