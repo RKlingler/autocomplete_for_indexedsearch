@@ -15,6 +15,7 @@
 		"issues": "https://github.com/RKlingler/autocomplete_for_indexedsearch/issues"
 	},
 	"require": {
+		"php": ">=8.2",
 		"typo3/cms-core": "^12.4 || ^13.4 || ^14.0",
 		"typo3/cms-extbase": "^12.4 || ^13.4 || ^14.0",
 		"typo3/cms-fluid": "^12.4 || ^13.4 || ^14.0",
@@ -48,9 +49,21 @@
 	},
 	"extra": {
 		"typo3/cms": {
-			"app-dir": ".Build",
 			"extension-key": "autocomplete_for_indexedsearch",
 			"web-dir": ".Build/web"
 		}
-	}
+	},
+    "scripts": {
+		"typoscript-lint": ".Build/bin/typoscript-lint",
+		"php-cs-fixer": ".Build/bin/php-cs-fixer fix",
+		"php-cs-fixer:check": ".Build/bin/php-cs-fixer check --diff",
+		"phpstan": ".Build/bin/phpstan analyse",
+		"phpunit": ".Build/bin/phpunit",
+		"test": [
+			"@typoscript-lint",
+			"@php-cs-fixer:check",
+			"@phpstan",
+			"@phpunit"
+		]
+    }
 }

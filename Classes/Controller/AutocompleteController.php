@@ -61,7 +61,9 @@ final class AutocompleteController extends ActionController
 		$event = $this->eventDispatcher->dispatch(
 			new PostProcessSuggestionsEvent($suggestions, $input, $this->settings)
 		);
-		$suggestions = $event->getSuggestions();
+		if ($event instanceof PostProcessSuggestionsEvent) {
+			$suggestions = $event->getSuggestions();
+		}
 
 		$this->view->assign('suggestions', $suggestions);
 
